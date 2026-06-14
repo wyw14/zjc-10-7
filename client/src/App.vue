@@ -27,6 +27,7 @@
     <TodayView
       v-else-if="currentTab === 'today'"
       :today-data="todayData"
+      :streak-data="streakData"
       :submitting="submitting"
       @submit="submitAnswer"
     />
@@ -54,6 +55,7 @@ const currentTab = ref('today')
 const loading = ref(false)
 const submitting = ref(false)
 const todayData = ref(null)
+const streakData = ref(null)
 const history = ref(null)
 const historyLoading = ref(false)
 
@@ -75,12 +77,19 @@ function showToast(message, isError = false) {
 async function loadToday() {
   loading.value = true
   try {
-    const res = await fetch('/api/today')
-    const json = await res.json()
-    if (json.success) {
-      todayData.value = json.data
+    const [todayRes, streakRes] = await Promise.all([
+      fetch('/api/today'),
+      fetch('/api/streak')
+    ])
+    const todayJson = await todayRes.json()
+    const streakJson = await streakRes.json()
+    if (todayJson.success) {
+      todayData.value = todayJson.data
     } else {
       showToast('加载失败', true)
+    }
+    if (streakJson.success) {
+      streakData.value = streakJson.data
     }
   } catch (e) {
     showToast('网络错误', true)

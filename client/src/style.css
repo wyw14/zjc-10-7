@@ -408,6 +408,95 @@ body {
   color: #a0aec0;
 }
 
+.streak-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.streak-banner-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.streak-banner-text {
+  font-size: 1rem;
+}
+
+.streak-hot {
+  background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+  color: #c53030;
+  border-left: 5px solid #f56565;
+}
+
+.streak-warm {
+  background: linear-gradient(135deg, #fffff0 0%, #fefcbf 100%);
+  color: #975a16;
+  border-left: 5px solid #ecc94b;
+}
+
+.streak-started {
+  background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+  color: #276749;
+  border-left: 5px solid #48bb78;
+}
+
+.streak-cold {
+  background: linear-gradient(135deg, #ebf8ff 0%, #bee3f8 100%);
+  color: #2b6cb0;
+  border-left: 5px solid #4299e1;
+}
+
+.streak-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.streak-stat {
+  padding: 16px 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.streak-stat.current {
+  background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+}
+
+.streak-stat.longest {
+  background: linear-gradient(135deg, #fffff0 0%, #fefcbf 100%);
+}
+
+.streak-stat.break-info {
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+}
+
+.streak-stat-num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.streak-stat.break-info .streak-stat-num {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4a5568;
+  line-height: 1.6;
+}
+
+.streak-stat-label {
+  font-size: 0.8rem;
+  color: #4a5568;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
 .loading {
   text-align: center;
   padding: 40px;

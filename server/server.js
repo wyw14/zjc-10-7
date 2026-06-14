@@ -118,7 +118,7 @@ app.get('/api/today', (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: '服务器错�? });
+    res.status(500).json({ success: false, message: '服务器错�? });
   }
 });
 
@@ -151,7 +151,7 @@ app.post('/api/answer', (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: '服务器错�? });
+    res.status(500).json({ success: false, message: '服务器错�? });
   }
 });
 
@@ -216,7 +216,94 @@ app.get('/api/history', (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: '服务器错�? });
+    res.status(500).json({ success: false, message: '服务器错�? });
+  }
+});
+
+app.get('/api/streak', (req, res) => {
+  try {
+    const data = readData();
+    const todayStr = getDateString();
+    const allDates = Object.keys(data.answers).sort();
+
+    if (allDates.length === 0) {
+      return res.json({
+        success: true,
+        data: {
+          currentStreak: 0,
+          longestStreak: 0,
+          lastBreakDate: null
+        }
+      });
+    }
+
+    const firstDate = new Date(allDates[0]);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    firstDate.setHours(0, 0, 0, 0);
+
+    const dailyStatus = {};
+    let cursor = new Date(firstDate);
+    while (cursor <= today) {
+      const curStr = getDateString(cursor);
+      const entry = data.answers[curStr];
+      dailyStatus[curStr] = !!(entry && entry.answered);
+      cursor = new Date(cursor);
+      cursor.setDate(cursor.getDate() + 1);
+    }
+
+    const allDays = Object.keys(dailyStatus).sort();
+    let currentStreak = 0;
+    let longestStreak = 0;
+    let tempStreak = 0;
+    let lastBreakDate = null;
+
+    for (let i = 0; i < allDays.length; i++) {
+      if (dailyStatus[allDays[i]]) {
+        tempStreak++;
+        if (tempStreak > longestStreak) {
+          longestStreak = tempStreak;
+        }
+      } else {
+        if (tempStreak > 0) {
+          lastBreakDate = allDays[i];
+        }
+        tempStreak = 0;
+      }
+    }
+
+    if (dailyStatus[todayStr]) {
+      currentStreak = tempStreak;
+    } else {
+      let j = allDays.length - 1;
+      while (j >= 0 && !dailyStatus[allDays[j]]) {
+        j--;
+      }
+      currentStreak = 0;
+      if (j >= 0) {
+        let k = j;
+        while (k >= 0 && dailyStatus[allDays[k]]) {
+          currentStreak++;
+          k--;
+        }
+      }
+    }
+
+    if (dailyStatus[todayStr] && currentStreak === 0) {
+      currentStreak = 1;
+    }
+
+    res.json({
+      success: true,
+      data: {
+        currentStreak,
+        longestStreak,
+        lastBreakDate
+      }
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: '服务器错误' });
   }
 });
 
@@ -229,13 +316,13 @@ app.get('/api/question-bank', (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: '服务器错�? });
+    res.status(500).json({ success: false, message: '服务器错�? });
   }
 });
 
 app.listen(PORT, () => {
-  console.log(`每日问答后端服务已启�? http://localhost:${PORT}`);
+  console.log(`每日问答后端服务已启�? http://localhost:${PORT}`);
   const data = readData();
   ensureTodayQuestion(data);
-  console.log(`今日问题已准备就�? ${data.currentQuestion.question}`);
+  console.log(`今日问题已准备就�? ${data.currentQuestion.question}`);
 });
